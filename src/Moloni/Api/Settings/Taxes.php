@@ -67,6 +67,8 @@ class Taxes
         $countryId = (int)$fiscalCountry['country_id'];
         $countryCode = strtoupper($fiscalCountry['country_code']);
         $targetRate = round($rate, 2);
+        // 23% is the standard rate in mainland Portugal, SAF-T must have it as "NOR"
+        $isNormalRate = $countryCode === 'PT' && $targetRate == 23;
 
         $taxes = self::getAll();
 
@@ -87,6 +89,10 @@ class Taxes
                 continue;
             }
 
+            if ($isNormalRate && $tax['vat_type'] !== 'NOR') {
+                continue;
+            }
+
             if ($targetRate == round($tax['value'], 2)) {
                 return $tax['tax_id'];
             }
@@ -97,7 +103,7 @@ class Taxes
         $values['value'] = $rate;
         $values['type'] = TaxType::PERCENTAGE;
         $values['saft_type'] = SaftType::IVA;
-        $values['vat_type'] = "OUT";
+        $values['vat_type'] = $isNormalRate ? 'NOR' : 'OUT';
         $values['stamp_tax'] = "0";
         $values['exemption_reason'] = defined('EXEMPTION_REASON') ? EXEMPTION_REASON : '';
         $values['fiscal_zone'] = $countryCode;

@@ -60,12 +60,14 @@ class Settings
 
                 if ($addonsInfo && property_exists($addonsInfo, 'name')) {
                     $invoicedItem['name'] = $addonsInfo->name;
-                    $invoicedItem['summary'] = $addonsInfo->domain . "<br>" . $this->item->duedate . " - " . $addonsInfo->nextduedate;
+                    // WHMCS already writes the domain and the billed period in the invoice item description
+                    $invoicedItem['summary'] = nl2br($this->item->description);
                     $invoicedItem['reference'] = $this->getReferenceByName($addonsInfo->name);
                 } else {
                     $invoicedItem['name'] = $this->item->description;
                     $invoicedItem['summary'] = '';
                     $invoicedItem['reference'] = 'Addon';
+                    $invoicedItem['product_name'] = 'Addon';
                 }
 
                 break;
@@ -77,6 +79,7 @@ class Settings
                 $invoicedItem['name'] = "Upgrade/Downgrade - " . $upgradeInfo->name;
                 $invoicedItem['summary'] = $upgradeInfo->domain . "<br>" . $this->item->duedate . " - " . $upgradeInfo->nextduedate;
                 $invoicedItem['reference'] = "UPGRADE";
+                $invoicedItem['product_name'] = 'Upgrade/Downgrade';
                 $invoicedItem['type'] = 2;
                 break;
 
@@ -91,6 +94,11 @@ class Settings
                 $invoicedItem['discount'] = ($discountValue > 0) ? round(($discountValue * 100) / $this->item->amount) : "";
                 $invoicedItem['type'] = 2;
 
+                if (empty($customValue)) {
+                    // No custom reference: shared "Alojamento" product keeps a fixed name, not the first item's name
+                    $invoicedItem['product_name'] = 'Alojamento';
+                }
+
                 break;
 
             case "Setup":
@@ -104,6 +112,7 @@ class Settings
                 $invoicedItem['name'] = !empty($this->item->description) ? $this->item->description : 'Adição de fundos';
                 $invoicedItem['summary'] = "";
                 $invoicedItem['reference'] = 'ADD-FUNDS';
+                $invoicedItem['product_name'] = 'Adição de fundos';
                 $invoicedItem['type'] = 2;
                 break;
 
@@ -111,6 +120,7 @@ class Settings
                 $invoicedItem['name'] = !empty($this->item->description) ? $this->item->description : 'Taxa de atraso';
                 $invoicedItem['summary'] = "";
                 $invoicedItem['reference'] = 'LATE-FEE';
+                $invoicedItem['product_name'] = 'Taxa de atraso';
                 $invoicedItem['type'] = 3;
                 break;
 
@@ -124,6 +134,7 @@ class Settings
                 $invoicedItem['summary'] = "";
                 $invoicedItem['reference'] = "9999";
                 $invoicedItem['discount'] = "";
+                $invoicedItem['product_name'] = 'Artigo';
 
                 if ($this->item->amount < 0) {
                     $invoicedItem['skip'] = true;
