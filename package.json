@@ -1,6 +1,6 @@
 {
   "name": "whmcs",
-  "version": "8.1.0",
+  "version": "8.1.1",
   "description": "Moloni for WHMCS",
   "main": "index.js",
   "scripts": {
