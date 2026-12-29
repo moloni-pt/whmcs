@@ -28,6 +28,15 @@
   "extra": {
     "changelog": [
       {
+        "version": "v8.1.1",
+        "title": "Lançamento da versão 8.1.1",
+        "description": [
+          "Correção do período de faturação nos add-ons",
+          "Correção do código de IVA no SAF-T para a taxa de 23% em Portugal",
+          "Artigos genéricos passam a ser criados com um nome fixo"
+        ]
+      },
+      {
         "version": "v8.1.0",
         "title": "Lançamento da versão 8.1.0",
         "description": [

@@ -21,7 +21,7 @@ jobs:
       # Begin composer stuff
       - name: Cache Composer packages
         id: composer-cache
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: vendor
           key: ${{ runner.os }}-node-${{ hashFiles('**/composer.lock') }}
@@ -48,6 +48,11 @@ jobs:
           --exclude '.github/' \
           --exclude 'node_modules/' \
           --exclude '.gitignore' \
+          --exclude '.claude/' \
+          --exclude '.editorconfig' \
+          --exclude '.nvmrc' \
+          --exclude 'AGENTS.md' \
+          --exclude 'CLAUDE.md' \
           --exclude 'composer.*' \
           --exclude 'gulpfile.js' \
           --exclude 'package.json' \
