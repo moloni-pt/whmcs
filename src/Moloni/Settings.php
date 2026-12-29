@@ -60,7 +60,8 @@ class Settings
 
                 if ($addonsInfo && property_exists($addonsInfo, 'name')) {
                     $invoicedItem['name'] = $addonsInfo->name;
-                    $invoicedItem['summary'] = $addonsInfo->domain . "<br>" . $this->item->duedate . " - " . $addonsInfo->nextduedate;
+                    // WHMCS already writes the domain and the billed period in the invoice item description
+                    $invoicedItem['summary'] = nl2br($this->item->description);
                     $invoicedItem['reference'] = $this->getReferenceByName($addonsInfo->name);
                 } else {
                     $invoicedItem['name'] = $this->item->description;
